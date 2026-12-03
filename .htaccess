@@ -13,6 +13,12 @@
     RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|REVISION|error_log)$ - [F,L]
     RewriteRule \.(md|log|sql|zip|bak|sh|yml|yaml|env|docx)$ - [F,L]
 
+    # Laravel "public" disk: /storage/... URLs (product, brand, category and blog images)
+    # are served from storage/app/public. storage/ is a symlink to the shared,
+    # persistent storage outside the docroot, so the files survive every deploy.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^storage/(?!app/public/)(.+)$ storage/app/public/$1 [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
