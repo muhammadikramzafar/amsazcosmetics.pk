@@ -27,9 +27,9 @@
   --color-footer-text:   #cccccc;
 
   /* Typography */
-  --font-display:  'Playfair Display', Georgia, serif;
-  --font-body:     'Inter', system-ui, -apple-system, sans-serif;
-  --font-accent:   'Inter', system-ui, sans-serif;
+  --font-display:  'Cormorant Garamond', Georgia, serif;
+  --font-body:     'Jost', system-ui, -apple-system, sans-serif;
+  --font-accent:   'Jost', system-ui, sans-serif;
 
   /* Font Sizes */
   --text-xs:   0.6875rem;  /* 11px */
@@ -3573,3 +3573,13 @@ textarea.form-input { height: auto; min-height: 100px; padding: var(--space-3) v
   .categories-grid { grid-template-columns: repeat(3, 1fr); }
   .products-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Typography: Cormorant Garamond (display) + Jost (body) ─────────────
+   Cormorant runs smaller and lighter than Playfair, so headings get a
+   slightly larger size and a 600 weight; prices use the body font with
+   tabular figures so they line up in product grids. */
+h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: calc(var(--text-5xl) * 1.12); }
+h2 { font-size: calc(var(--text-4xl) * 1.1); }
+h3 { font-size: calc(var(--text-3xl) * 1.08); }
+.price-current, .detail-price-current { font-family: var(--font-body); font-weight: 600; font-variant-numeric: tabular-nums; }
