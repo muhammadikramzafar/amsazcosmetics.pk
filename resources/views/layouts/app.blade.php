@@ -95,6 +95,7 @@
     @if($seo->custom_head_code)
     {!! $seo->custom_head_code !!}
     @endif
+    @include('partials.analytics')
 </head>
 <body>
 
